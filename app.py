@@ -8,5 +8,13 @@ app = Flask(__name__)
 def index():
     return render_template('index.html')
 
+@app.route('/math')
+def math():
+    return render_template('math.html')
+
+@app.route('/floor')
+def floor():
+    return render_template('floor.html')
+
 if __name__ == '__main__':
-    app.run()
+    app.run(host='0.0.0.0', port=5000)

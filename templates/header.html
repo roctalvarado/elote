@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Mi aplicación web</title>
+        <!-- Relación/Referencia - Dirección de Destino -->
+        <link rel="icon" href="resources/favicon.ico">
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css') }}">
+    </head>
+
+    <body>
+        <header>
+            <!-- Anchor/Ancla: Enlaces hacia recursos externos -->
+            <!-- Nuevo Comentario -->
+            <a href="{{ url_for('index') }}">Inicio</a>
+            <a href="{{ url_for('math') }}">Matemáticas</a>
+            <a href="{{ url_for('floor') }}">Azulejos</a>
+        </header>
+        <script src="{{ url_for('static', filename='js/script.js') }}"></script>

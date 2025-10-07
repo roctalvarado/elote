@@ -1,0 +1,20 @@
+{% include 'header.html' %}        
+    <main>
+        <!-- División/Sección -->
+        <div>
+            <!-- Párrafo -->
+            <p>Ingresa un número</p>
+            <!-- Input (No se cierra) - Texto de guía -->
+            <input id="input-value1" class="input-welcome" type="number" placeholder="Asegúrate que sea un número">
+
+            <p>Ingresa otro número</p>
+            <input id="input-value2" class="input-welcome" type="number" placeholder="Asegúrate que sea un número">
+            <!-- ID: Número de identificación para poder hacer referencia al elemento -->
+            <button class="button-ok" id="btn-sumar">Sumar</button>
+            <button class="button-ok" id="btn-restar">Restar</button>
+            <button class="button-ok" id="btn-multiplicar">Multiplicar</button>
+            <button class="button-ok" id="btn-dividir">Dividir</button>
+        </div>
+    </main>
+{% include 'footer.html' %}
+<script src="{{ url_for('static', filename='js/math.js') }}"></script>
