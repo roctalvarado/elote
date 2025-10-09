@@ -1,0 +1,16 @@
+{% include 'header.html' %}
+    <main>
+        <!-- División/Sección -->
+        <div>
+            <!-- Enviar parametros al servidor -->
+            <form method="post" action="/palindrome">
+                <!-- Párrafo -->
+                <p>Escribe una frase</p>
+                <!-- Input (No se cierra) - Texto de guía -->
+                <input id="input_phrase" name="input_phrase" class="input-welcome" type="text" placeholder="Escribe aquí la frase">
+                <!-- ID: Número de identificación para poder hacer referencia al elemento -->
+                <button class="button-ok" type="submit">Aceptar</button>
+            </form>
+        </div>
+    </main>
+{% include 'footer.html' %}

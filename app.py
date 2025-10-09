@@ -1,4 +1,5 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
+from entities.palindrome import Palindrome
 
 # Inicialización de un constructor
 app = Flask(__name__)
@@ -15,6 +16,16 @@ def math():
 @app.route('/floor')
 def floor():
     return render_template('floor.html')
+
+@app.route('/palindrome', methods=['GET', 'POST'])
+def palindrome():
+    if request.method == 'POST':
+        phrase = request.form.get('input_phrase', '')
+
+        p = Palindrome(phrase)
+        result = p.is_palindrome()
+        return render_template('result.html', resultado = result)
+    return render_template('palindrome.html')
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
