@@ -7,6 +7,10 @@ class Palindrome:
         # Si es palíndromo retorna true
         # Si no, retorna false
 
+        # frase = p.replace(' ', '').lower()
+        # for i in range(len(frase)):
+        #     if frase[i] != frase
+
         clean_phrase = p.replace(' ','').lower()
         reversed_phrase = ''
         for l in clean_phrase:

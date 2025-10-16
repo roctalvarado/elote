@@ -1,0 +1,17 @@
+{% include 'header.html' %}
+    <main>
+        <!-- División/Sección -->
+        <div>
+            <h1>Convertir MXN a USD</h1>
+            <!-- Enviar parametros al servidor -->
+            <form method="post" action="/money">
+                <!-- Párrafo -->
+                <p>Ingresa el valor en Pesos Mexicanos</p>
+                <!-- Input (No se cierra) - Texto de guía -->
+                <input id="input_mxn" name="input_mxn" class="input-welcome" type="number" placeholder="Valor numérico">
+                <!-- ID: Número de identificación para poder hacer referencia al elemento -->
+                <button class="button-ok" type="submit">Calcular</button>
+            </form>
+        </div>
+    </main>
+{% include 'footer.html' %}

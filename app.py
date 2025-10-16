@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 from entities.palindrome import Palindrome
+from entities.money import Money
 
 # Inicialización de un constructor
 app = Flask(__name__)
@@ -26,6 +27,16 @@ def palindrome():
         result = p.is_palindrome()
         return render_template('result.html', resultado = result)
     return render_template('palindrome.html')
+
+@app.route('/money', methods=['GET', 'POST'])
+def money():
+    if request.method == 'POST':
+        mxn = request.form.get('input_mxn', '')
+
+        m = Money(mxn)
+        result = f'{m.mxn_to_usd():.2f}'
+        return render_template('result-money.html', usd = result)
+    return render_template('money.html')
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
