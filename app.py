@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request
 from entities.palindrome import Palindrome
 from entities.money import Money
+from entities.animal import Animal
 
 # Inicialización de un constructor
 app = Flask(__name__)
@@ -13,6 +14,10 @@ def index():
 @app.route('/math')
 def math():
     return render_template('math.html')
+
+@app.route('/animals')
+def animals():
+    return render_template('animals.html', animals = Animal.get_list())
 
 @app.route('/floor')
 def floor():

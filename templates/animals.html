@@ -1,0 +1,44 @@
+{% include 'header.html' %}
+    <main>
+        <div>
+            <table class="table table-bordered align-middle">
+                <!-- Table Head / Encabezado de la tabla -->
+                <thead class="table-dark">
+                    <!-- Table Row / Fila de la tabla -->
+                    <tr>
+                        <!-- Table Header -->
+                        <th>Nombre</th>
+                        <th>Color</th>
+                    </tr>
+                </thead>
+                <!-- Table Body / Cuerpo de la tabla -->
+                <tbody>
+                    {% for a in animals %}
+                    <tr>
+                        {# Table data #}
+                        {# Comentario de Jinja, no se entrega al navegador #}
+                        <!-- Comentario de HTML, sí se entrega al navegador -->
+                        <td>{{ a.name }}</td>
+                        <td>{{ a.color }}</td>
+                    </tr>
+                    {# Cuando termina de iterar #}
+                    {% else %}
+                    <tr>
+                        {# colspan: Abarcar dos o más columnas #}
+                        <td colspan="2">No hay registros de animales</td>
+                    </tr>
+                    {% endfor %}
+                    <!-- <tr>
+                        Table Data / Dato de la tabla
+                        <td>Elefante</td>
+                        <td>Gris</td>
+                    </tr>
+                    <tr>
+                        <td>Cocodrilo</td>
+                        <td>Verde</td>
+                    </tr> -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+{% include 'footer.html' %}
