@@ -2,6 +2,7 @@ from flask import Flask, render_template, request
 from entities.palindrome import Palindrome
 from entities.money import Money
 from entities.animal import Animal
+from entities.lottery import Lottery
 
 # Inicialización de un constructor
 app = Flask(__name__)
@@ -42,6 +43,18 @@ def money():
         result = f'{m.mxn_to_usd():.2f}'
         return render_template('result-money.html', usd = result)
     return render_template('money.html')
+
+@app.route('/lottery', methods=['GET', 'POST'])
+def lottery():
+    if request.method == 'POST':        
+        value1 = request.form.get('input_value1', '')
+        value2 = request.form.get('input_value2', '')
+        value3 = request.form.get('input_value3', '')
+
+        l = Lottery(value1, value2, value3)
+        result, number = l.is_winner()
+        return render_template('result-lottery.html', resultado = result, numero = number)
+    return render_template('lottery.html')
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)

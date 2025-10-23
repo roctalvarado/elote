@@ -75,6 +75,14 @@ footer {
     width: 500px;
 }
 
+.happy-cat-img {
+  width: 40%;
+}
+
+.sad-cat-img {
+  width: 40%;
+}
+
 .table {
   --bs-table-color-type: initial;
   --bs-table-bg-type: initial;

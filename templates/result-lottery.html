@@ -1,0 +1,14 @@
+{% include 'header.html' %}
+    <main>
+        <h1>Resultado</h1>
+        {% if resultado %}
+        <h2>¡Felicidades! Has ganado.</h2>
+        <p> El número ganador fue {{ numero }} </p>
+        <img class="happy-cat-img" src="{{ url_for('static', filename='img/happy-cat.jpg') }}">
+        {% else %}
+        <h2>Has perdido. ¡Suerte para la próxima!</h2>
+        <p> El número ganador fue {{ numero }} </p>
+        <img class="sad-cat-img" src="{{ url_for('static', filename='img/sad-cat.png') }}">
+        {% endif %}
+    </main>
+{% include 'footer.html' %}

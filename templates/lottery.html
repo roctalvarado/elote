@@ -1,0 +1,15 @@
+{% include 'header.html' %}
+    <main>
+        <div>
+            <h1>Sorteo de la Suerte</h1>
+            <form method="post" action="/lottery">
+                <p>Ingresa valores entre 1 y 100</p>
+                <input id="input_value1" name="input_value1" class="input-welcome" type="number" placeholder="Valor numérico">
+                <input id="input_value2" name="input_value2" class="input-welcome" type="number" placeholder="Valor numérico">
+                <input id="input_value3" name="input_value3" class="input-welcome" type="number" placeholder="Valor numérico">
+
+                <button class="button-ok" type="submit">Determinar</button>
+            </form>
+        </div>
+    </main>
+{% include 'footer.html' %}
